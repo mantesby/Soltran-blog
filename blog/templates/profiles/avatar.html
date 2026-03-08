@@ -1,0 +1,7 @@
+{% if object.avatar %}
+    <a href="{{ object.avatar.url }}">
+    <img src="{{ object.avatar.url }}" alt="Avatar of {{ object.first_name }} {{ object.last_name }}" class="avatar">
+    </a>
+    {% else %}
+    <div class="avatar" id="avatar">👩‍💻</div>
+{% endif %}

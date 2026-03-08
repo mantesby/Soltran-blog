@@ -1,0 +1,65 @@
+<!-- ХЕДЕР С КНОПКОЙ "СОЗДАТЬ ПОСТ" (для зарегистрированных) -->
+ 
+
+    <!-- Левая часть: логотип и поиск -->
+    <div class="header-left">
+        <a href="#" class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-palette"></i>
+            </div>
+            <div class="logo-text">Soltran</div>
+        </a>
+
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-input" placeholder="Поиск проектов, постов...">
+        </div>
+    </div>
+
+    <!-- Правая часть: кнопки и пользователь -->
+    <div class="header-right">
+        <!-- Кнопка "Создать пост" (видна только зарегистрированным) -->
+        {% if request.user.is_authenticated %}
+            {% if request.user == object %}
+                <a href="{% url 'home_page' %}" class="btn-header create-post-btn" id="createPostBtn">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Все статьи</span>
+                </a>
+            {% else %}
+                <a href="{% url 'home_page' %}" class="btn-header create-post-btn" id="createPostBtn">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Все статьи</span>
+                </a>
+
+                <a href="{% url 'create_post' %}" class="btn-header create-post-btn disabled" id="createPostBtn">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Создать пост</span>
+                </a>
+            {% endif %}
+
+            <!-- Аватар пользователя (виден только зарегистрированным) -->
+            {% if request.user.avatar %}
+                <a href="{% url 'profile' request.user.username %}" class="user-avatar" id="userAvatar">
+                    <img class="avatar-img" src="{{ request.user.avatar.url }}" alt="Avatar" />
+                </a>
+            {% else %}
+                <a href="{% url 'profile' request.user.username %}" class="user-avatar" id="userAvatar">
+                    <div class="avatar-img">👩‍💻</div>
+                </a>
+            {% endif %}
+        {% else %}
+            <!-- Кнопки авторизации (видны только НЕзарегистрированным) -->
+            <div class="auth-buttons" id="authButtons">
+                <a href="{% url 'account_login' %}" class="btn-header register-btn" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>Войти</span>
+                </a>
+                <a href="{% url 'account_signup' %}" class="btn-header register-btn" id="registerBtn">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Регистрация</span>
+                </a>
+            </div>
+        {% endif %}
+
+        
+    </div>

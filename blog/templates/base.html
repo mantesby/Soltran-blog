@@ -1,0 +1,32 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'base_style.css' %}">
+    {% block extra_head %}
+    {% endblock %}
+    <title>{% block title %} {% endblock %}</title>
+</head>
+<body>
+    <header class="container">
+        {% block header %}
+            {% include 'header.html' %}
+        {% endblock %}
+    </header>
+    <main class="container">
+        {% block content %}
+
+        {% endblock %}
+    </main>
+    <footer>
+        {% block footer %}
+
+        {% endblock %}
+    </footer>
+    {% block extra_scripts %}
+    {% endblock %}
+</body>
+</html>

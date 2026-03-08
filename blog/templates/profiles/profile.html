@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'profiles/css/profile.css' %}">
+{% endblock %}
+
+{% block title %}
+    {{ object.username }}
+{% endblock %}
+
+{% block content %}
+    <div class="profile-card" role="region" aria-label="User profile">
+        
+        <aside class="left">
+            <div class="avatar" id="avatar">
+                {% include 'profiles/avatar.html' %}
+            </div>
+          <div class="name" id="display-name">{{ object.first_name }} {{object.last_name}}</div>
+
+          {{ object.username }}
+
+            <div class="meta" aria-hidden="true">
+                <div class="pill">💼 {{ object.date_joined }}</div>
+            </div>
+            
+                    
+        {% if request.user == object %}
+          <div class="section" style="margin-top:18px">
+              <div style="display:flex;gap:8px;flex-direction:column">
+                  <div class="owner-edit-panel">
+                      <a type="button" href="{% url 'edit_profile' %}" class="owner-edit-btn new">Редактировать профиль</a>
+                  </div>
+              </div>
+
+          <div class="section" style="margin-top:18px">
+              <div style="display:flex;gap:8px;flex-direction:column">
+                  <div class="owner-edit-panel">
+                      <a type="button" href="{% url 'create_post' %}" class="owner-create-btn new">Создать пост</a>
+                  </div>
+              </div>
+        {% endif %}
+        </aside>
+    
+
+        <main class="right">
+          <section class="section">
+              <div class="section-title">About</div>
+              {% if object.bio %}
+                <div class="bio" id="bio">{{ object.bio }}</div>
+              {% else  %}
+                <div class="bio" id="bio"></div>
+              {% endif %}
+            </section>
+
+
+            <section class="section">
+                <div class="section-title">Articles</div>
+                <div class="portfolio-grid" id="portfolio">
+                    {% for post in user_posts %}
+                        <article class="project">
+                            <a href="{% url 'post_detail' post.id %}">
+                                <img src="{{ post.image.url }}" alt="{{ post.title }}">
+                            </a>
+                                <div class="meta"><div class="title"><p>{{ post.title }}</p></div> <!-- <div class="desc">{{ post.text }}</div></div> -->
+                            
+                        </article>
+                    {% endfor %}
+                </div>
+            </section>
+
+        </main>
+      </div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'profiles/js/profile.js' %}"></script>
+{% endblock %}

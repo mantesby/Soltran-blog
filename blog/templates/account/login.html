@@ -1,0 +1,122 @@
+{% load static %}
+{% load allauth %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegant Portfolio Login</title>
+    <link rel="stylesheet" href="{% static 'users/css/login.css' %}">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            
+            <div class="login-header">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                <path d="M16 2C8.3 2 2 8.3 2 16s6.3 14 14 14 14-6.3 14-14S23.7 2 16 2z" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+                                <path d="M12 16a4 4 0 108 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                                <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+                                <circle cx="20" cy="12" r="1.5" fill="currentColor"></circle>
+                            </svg>
+                </div>
+                <h1 style="color: #8b6655;">Welcome Back</h1>
+                <p style="color: rgba(139, 102, 85, 0.7);">Sign in to your creative workspace</p>
+            </div>
+            
+            <form class="login-form" id="loginForm" method="POST" action="{% url 'account_login' %}" novalidate>
+                {% csrf_token %}
+                <div class="form-field">
+                    <input type="text" id="username" name="{{ form.login.name }}" required autocomplete="username">
+                    <label for="username">Username</label>
+                    <div class="field-line"></div>
+                    <span class="error-message" id="usernameError"></span>
+                </div>
+
+                <div class="form-field">
+                    <input type="password" id="password" name="password" required autocomplete="current-password">
+                    <label for="password">Password</label>
+                    <button type="button" class="password-reveal" id="passwordToggle" aria-label="Toggle password visibility">
+                        <svg class="eye-show" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 4C5.5 4 1.7 7.3 1 10c.7 2.7 4.5 6 9 6s8.3-3.3 9-6c-.7-2.7-4.5-6-9-6zm0 10a4 4 0 110-8 4 4 0 010 8zm0-6a2 2 0 100 4 2 2 0 000-4z" fill="currentColor"/>
+                        </svg>
+                        <svg class="eye-hide" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M3 3l14 14m-7-7a2 2 0 01-2-2m2 2a2 2 0 002 2m-2-2v.01M10 6a4 4 0 014 4m-4-4a4 4 0 00-4 4m4-4V4m0 10v2m4-6c.7-2.7-3.3-6-8-6m8 6c-.7 2.7-4.5 6-9 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="field-line"></div>
+                    <span class="error-message" id="passwordError"></span>
+                </div>
+
+                <div class="form-actions">
+                    <label class="remember-checkbox">
+                        <input type="checkbox" id="remember" name="remember">
+                        <span class="checkbox-custom">
+                            <svg width="12" height="10" viewBox="0 0 12 10" fill="none">
+                                <path d="M1 5l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span class="checkbox-label">Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-password">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="signin-button">
+                    <span class="button-text">Sign In</span>
+                    <div class="button-loader">
+                        <div class="loader-circle"></div>
+                    </div>
+                </button>
+            </form>
+
+            <div class="auth-divider">
+                <span>or continue with</span>
+            </div>
+
+            <div class="social-auth">
+                <button type="button" class="social-button dribbble">
+                    <svg width="16" height="16" viewBox="0 0 16 16">
+                        <path fill="#4285F4" d="M14.9 8.161c0-.476-.039-.954-.118-1.421H8.021v2.681h3.833a3.321 3.321 0 01-1.431 2.161v1.785h2.3c1.349-1.25 2.177-3.103 2.177-5.206z"/>
+                        <path fill="#34A853" d="M8.021 15c1.951 0 3.57-.65 4.761-1.754l-2.3-1.785c-.653.447-1.477.707-2.461.707-1.887 0-3.487-1.274-4.057-2.991H1.617V11.1C2.8 13.481 5.282 15 8.021 15z"/>
+                        <path fill="#FBBC05" d="M3.964 9.177a4.97 4.97 0 010-2.354V4.9H1.617a8.284 8.284 0 000 7.623l2.347-1.346z"/>
+                        <path fill="#EA4335" d="M8.021 3.177c1.064 0 2.02.375 2.75 1.111l2.041-2.041C11.616 1.016 9.97.446 8.021.446c-2.739 0-5.221 1.519-6.404 3.9l2.347 1.346c.57-1.717 2.17-2.515 4.057-2.515z"/>
+                    </svg>
+                    Google
+                </button>
+                
+                <button type="button" class="social-button behance">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="#000000">
+                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+                    </svg>
+                    GitHub
+                </button>
+            </div>
+
+            <div class="signup-prompt">
+                <span>New to the platform? </span>
+                <a href="{% url 'account_signup' %}" class="signup-link">Create your account!</a>
+            </div>
+
+            <div class="success-state" id="successMessage">
+                <div class="success-visual">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <circle cx="20" cy="20" r="20" fill="url(#successGradient)"/>
+                        <path d="M12 20l6 6 10-10" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="successGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#4ECDC4"/>
+                                <stop offset="100%" stop-color="#44A08D"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h3>Welcome back!</h3>
+                <p>Taking you to your creative dashboard...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'users/js/login.js' %}"></script>
+</body>
+</html>
